@@ -1,16 +1,36 @@
-
 <!doctype html>
 <html lang="bg">
   <head>
-    <meta charset="UTF-8" /> 
-    <link rel="icon" type="image/png" href="/src/assets/logo_color.png" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Автобояджийски и Детайлинг Услуги DastAuto гр.Бургас кв. 5-ти км</title>
     <meta name="description" content="Премиум автобоядисване, тенекеджийски ремонт и детайлинг услуги. Галерия преди/след, онлайн запитване и професионална оценка." />
     <meta name="keywords" content="автобоядисване, тенекеджийски услуги, детайлинг, керамично покритие, полиране, ремонт след ПТП" />
+    <meta name="theme-color" content="#080808" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DastAuto" />
     <meta property="og:title" content="Професионално Автобоядисване и Детайлинг" />
     <meta property="og:description" content="Възстановяваме блясъка и перфектния външен вид на вашия автомобил." />
+    <meta property="og:image" content="https://dastauto.com/images/og.jpg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>Автобояджийски и Детайлинг Услуги DastAuto гр.Бургас кв. 5-ти км </title>
+    <link rel="preload" href="/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Only the home page shows the hero photo, so only preload it there.
+      if (location.pathname === "/") {
+        [["/images/hero-mobile.avif", "(max-aspect-ratio: 5/8)"], ["/images/hero-1344.avif", "not all and (max-aspect-ratio: 5/8)"]].forEach(function (hero) {
+          var link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "image";
+          link.type = "image/avif";
+          link.media = hero[1];
+          link.setAttribute("fetchpriority", "high");
+          link.href = hero[0];
+          document.head.appendChild(link);
+        });
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

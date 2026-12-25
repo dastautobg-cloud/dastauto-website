@@ -1,13 +1,16 @@
 import React, { useState } from "react";
+import SmartImage from "./SmartImage";
 
-export default function BeforeAfterSlider({ before, after, alt }) {
+const SIZES = "(min-width: 1440px) 660px, (min-width: 1024px) 50vw, calc(100vw - 66px)";
+
+export default function BeforeAfterSlider({ before, after, alt, priority = false }) {
   const [position, setPosition] = useState(52);
 
   return (
     <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border bg-card shadow-2xl shadow-black/40">
-      <img src={after} alt={`${alt} - след`} className="absolute inset-0 h-full w-full object-cover" />
+      <SmartImage src={after} sizes={SIZES} priority={priority} alt={`${alt} - след`} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
-        <img src={before} alt={`${alt} - преди`} className="h-full w-full max-w-none object-cover" style={{ width: `${10000 / position}%` }} />
+        <SmartImage src={before} sizes={SIZES} priority={priority} alt={`${alt} - преди`} className="h-full w-full max-w-none object-cover" style={{ width: `${10000 / position}%` }} />
       </div>
       <div className="absolute inset-y-0" style={{ left: `${position}%` }}>
         <div className="h-full w-px bg-primary shadow-[0_0_24px_hsl(var(--primary))]" />

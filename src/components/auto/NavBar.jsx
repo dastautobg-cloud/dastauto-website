@@ -1,10 +1,9 @@
 const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me: async()=>null }, entities:new Proxy({}, { get:()=>({ filter:async()=>[], get:async()=>null, create:async()=>({}), update:async()=>({}), delete:async()=>({}) }) }), integrations:{ Core:{ UploadFile:async()=>({ file_url:'' }) } } };
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, Phone, X } from "lucide-react";
 import { contact } from "./siteData";
-import logoWhite from "../../assets/logo_white.png";
 
 const links = [
   { label: "Начало", path: "/" },
@@ -16,17 +15,25 @@ const links = [
 
 export default function NavBar() {
   const [open, setOpen] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
     onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -36,10 +43,10 @@ export default function NavBar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-2xl">
-      <div className="h-0.5 bg-primary transition-all" style={{ width: `${progress}%` }} />
+      <div ref={progressRef} className="h-0.5 origin-left bg-primary transition-transform" style={{ transform: "scaleX(0)" }} />
       <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 lg:px-10">
         <Link to="/" className="group flex items-center gap-3">
-          <img src={logoWhite} alt="DastAuto logo" className="h-14 w-auto object-contain" />
+          <img src="/images/logo-white.webp" width="256" height="256" alt="" className="h-14 w-auto object-contain" />
           <span className="font-heading text-sm font-black uppercase tracking-[-0.04em] text-foreground">DastAuto</span>
         </Link>
         <div className="hidden items-center gap-8 lg:flex">
@@ -56,7 +63,7 @@ export default function NavBar() {
         <a href={`tel:${contact.phoneHref}`} className="hidden min-h-12 items-center gap-2 rounded-full bg-primary px-5 font-mono text-xs font-bold uppercase text-primary-foreground transition hover:scale-105 lg:flex">
           <Phone className="h-4 w-4" /> Обади се
         </a>
-        <button onClick={() => setOpen(!open)} className="grid h-12 w-12 place-items-center rounded-full border border-border lg:hidden" aria-label="Меню">
+        <button onClick={() => setOpen(!open)} className="grid h-12 w-12 place-items-center rounded-full border border-border lg:hidden" aria-label="Меню" aria-expanded={open}>
           {open ? <X /> : <Menu />}
         </button>
       </nav>
