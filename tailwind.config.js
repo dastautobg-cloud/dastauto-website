@@ -61,6 +61,13 @@ module.exports = {
   				ring: 'hsl(var(--sidebar-ring))'
   			}
   		},
+  		textColor: {
+  			// Lighter red than the button fill, so small text is readable on black
+  			primary: {
+  				DEFAULT: 'hsl(var(--primary-text))',
+  				foreground: 'hsl(var(--primary-foreground))'
+  			}
+  		},
   		fontFamily: {
   			heading: ['var(--font-heading)'],
   			body: ['var(--font-body)'],

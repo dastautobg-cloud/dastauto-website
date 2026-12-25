@@ -150,6 +150,7 @@ export default function Contact() {
           <div className="grid gap-4 sm:grid-cols-2">
             <input
               required
+              aria-label="Име"
               placeholder="Име"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -158,6 +159,7 @@ export default function Contact() {
 
             <input
               required
+              aria-label="Телефон"
               placeholder="Телефон"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -165,6 +167,7 @@ export default function Contact() {
             />
 
             <input
+              aria-label="Имейл"
               placeholder="Имейл"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -172,6 +175,7 @@ export default function Contact() {
             />
 
             <select
+              aria-label="Услуга"
               value={form.service}
               onChange={(e) => setForm({ ...form, service: e.target.value })}
               className="min-h-12 rounded-xl border border-input bg-card px-4 font-mono text-sm"
@@ -184,6 +188,7 @@ export default function Contact() {
           </div>
 
           <textarea
+            aria-label="Описание"
             placeholder="Опишете щетата или желаната услуга"
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}

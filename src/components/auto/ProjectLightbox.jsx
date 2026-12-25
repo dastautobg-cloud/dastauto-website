@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import BeforeAfterSlider from "./BeforeAfterSlider";
+import SmartImage from "./SmartImage";
 
 export default function ProjectLightbox({ projects, index, onClose, onNext, onPrev, onGoTo }) {
   const [zoomedImg, setZoomedImg] = useState(null);
@@ -18,7 +19,7 @@ export default function ProjectLightbox({ projects, index, onClose, onNext, onPr
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
-          <BeforeAfterSlider before={project.before} after={project.after} alt={project.alt} />
+          <BeforeAfterSlider before={project.before} after={project.after} alt={project.alt} priority />
           <div className="rounded-[2rem] border border-border bg-card p-7">
             <h3 className="font-heading text-4xl font-black uppercase tracking-[-0.06em]">{project.title}</h3>
             <div className="mt-7 grid gap-5 font-mono text-sm leading-7 text-muted-foreground">
@@ -46,7 +47,7 @@ export default function ProjectLightbox({ projects, index, onClose, onNext, onPr
                   onClick={() => setZoomedImg(src)}
                   className="group relative overflow-hidden rounded-2xl border border-border bg-card aspect-video"
                 >
-                  <img src={src} alt={`${project.title} снимка ${i + 1}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+                  <SmartImage src={src} sizes="(min-width: 1024px) 25vw, 50vw" alt={`${project.title} снимка ${i + 1}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition group-hover:bg-black/40">
                     <ZoomIn className="h-6 w-6 text-white opacity-0 transition group-hover:opacity-100" />
                   </div>
@@ -67,7 +68,7 @@ export default function ProjectLightbox({ projects, index, onClose, onNext, onPr
                 aria-label={p.title}
                 className={`relative shrink-0 h-20 w-32 overflow-hidden rounded-xl border-2 transition ${i === index ? "border-primary" : "border-border opacity-60 hover:opacity-100 hover:border-primary/60"}`}
               >
-                <img src={p.after} alt={p.title} className="h-full w-full object-cover" />
+                <SmartImage src={p.after} sizes="128px" alt={p.title} className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-1.5">
                   <span className="font-mono text-[9px] uppercase leading-tight text-white line-clamp-2">{p.title}</span>
                 </div>
@@ -83,8 +84,8 @@ export default function ProjectLightbox({ projects, index, onClose, onNext, onPr
           className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-4"
           onClick={() => setZoomedImg(null)}
         >
-          <img src={zoomedImg} alt="Увеличена снимка" className="max-h-full max-w-full rounded-2xl object-contain" />
-          <button className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-card" onClick={() => setZoomedImg(null)}><X /></button>
+          <SmartImage src={zoomedImg} priority alt="Увеличена снимка" className="max-h-full max-w-full rounded-2xl object-contain" />
+          <button className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-card" aria-label="Затвори" onClick={() => setZoomedImg(null)}><X /></button>
         </div>
       )}
     </div>

@@ -42,8 +42,8 @@ export const galleryProjects = [
   {
     title: "Ремонт след ПТП Porche Cayenne",
     category: "Ремонти след ПТП",
-    before: "https://media.base44.com/images/public/6a25b894c69d8cc1446d8452/c1ca6901a_generated_7ecc9067.png",
-    after: "https://media.base44.com/images/public/6a25b894c69d8cc1446d8452/131b70cfe_generated_5303f38a.png",
+    before: "/images/gallery/porsche-before",
+    after: "/images/gallery/porsche-after",
     alt: "Страничен панел на SUV преди и след тенекеджийски ремонт",
     problem: "Деформация на панел, нарушени фуги и повредена боя след удар.",
     work: "Изправяне, геометричен контрол, подготовка, боядисване и финален quality check.",
@@ -55,8 +55,8 @@ export const galleryProjects = [
   {
     title: "Керамично покритие 9H",
     category: "Керамично покритие",
-    before: "https://media.base44.com/images/public/6a25b894c69d8cc1446d8452/cb240ad28_generated_3cc27fc6.png",
-    after: "https://media.base44.com/images/public/6a25b894c69d8cc1446d8452/dc60d39cd_generated_7c3a9f26.png",
+    before: "/images/gallery/ceramic-before",
+    after: "/images/gallery/ceramic-after",
     alt: "Луксозен автомобил преди и след керамично покритие с водоотблъскване",
     problem: "Замърсявания, водни петна и липса на дълготрайна защита.",
     work: "Деконтаминация, лека корекция, IPA wipe и нанасяне на керамика на два слоя.",
@@ -68,8 +68,8 @@ export const galleryProjects = [
   {
     title: "Пълен вътрешен детайлинг",
     category: "Детайлинг",
-    before: "https://media.base44.com/images/public/6a25b894c69d8cc1446d8452/8d1ff6130_generated_61f9725d.png",
-    after: "https://media.base44.com/images/public/6a25b894c69d8cc1446d8452/778e264c6_generated_4f6818c3.png",
+    before: "/images/gallery/interior-before",
+    after: "/images/gallery/interior-after",
     alt: "Автомобилен интериор преди и след пълен детайлинг",
     problem: "Петна по кожа и текстил, прах, неприятни миризми и износен вид.",
     work: "Дълбоко пране, парна обработка, почистване на кожа и UV защита.",
